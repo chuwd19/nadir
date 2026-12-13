@@ -1,6 +1,6 @@
 # NADIR · 垂城
 
-[简体中文](README.zh-CN.md)
+[**Play in your browser**](https://chuwd19.github.io/nadir/) · [简体中文](README.zh-CN.md)
 
 A vertical city built in Three.js. Ride a glass lift through the clouds to Meridian, then follow the freight line down to Bellwater, where the canal glows 3,200 metres beneath the market.
 
@@ -46,7 +46,7 @@ On touchscreens, use the lower-left stick to move, drag elsewhere to look, and t
 | `npm run preview` | Serves the production build locally |
 | `npm test` | Builds first, then checks route clearance, walking, lifts, flight, atlas starts, languages, offline playback and static hosting under a subpath |
 
-For static hosting, publish the **contents of `dist/`** together. Relative URLs support deployment beneath a repository name. For a one-file copy, use the generated `NADIR.html`.
+Every push to the main branch [builds and deploys the game](.github/workflows/pages.yml) to GitHub Pages. For static hosting, publish the **contents of `dist/`** together. Relative URLs support deployment beneath a repository name. For a one-file copy, use the generated `NADIR.html`.
 
 Browser tests use Playwright and a local installation of Google Chrome with WebGL 2. To use Playwright's Chromium, run `npx playwright install chromium` and set the environment variable `BROWSER_CHANNEL=chromium` before testing. Run `npm run test:geometry` for the browser-free clearance check.
 

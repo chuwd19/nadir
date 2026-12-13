@@ -1,6 +1,6 @@
 # 垂城 · NADIR
 
-[English](README.md)
+[**在线进入垂城**](https://chuwd19.github.io/nadir/) · [English](README.md)
 
 一座用 Three.js 搭建的双层城市。乘玻璃直梯穿过云层，去日冕城看机械太阳。沿货运线向下，地下 3,200 米的钟水湾有一条发光的运河。
 
@@ -46,7 +46,7 @@ npm run dev
 | `npm run preview` | 在本机预览构建后的网站 |
 | `npm test` | 先构建，再检查路径净空、步行、电梯、飞行、地图起点、中英文切换、离线运行和子路径部署 |
 
-部署静态网站时，请将 **`dist/` 中的全部内容** 一起发布。网页使用相对资源路径，可放在以仓库名命名的子目录下。需要单文件离线版时，只需复制构建生成的 `NADIR.html`。
+每次推送到 main 分支，[部署工作流](.github/workflows/pages.yml) 都会自动构建游戏并发布到 GitHub Pages。部署到其他静态网站时，请将 **`dist/` 中的全部内容** 一起发布。网页使用相对资源路径，可放在以仓库名命名的子目录下。需要单文件离线版时，只需复制构建生成的 `NADIR.html`。
 
 浏览器测试默认通过 Playwright 启动本机的 Google Chrome，需要 WebGL 2。若使用 Playwright 提供的 Chromium，先运行 `npx playwright install chromium`，再将环境变量 `BROWSER_CHANNEL` 设为 `chromium`。单独运行 `npm run test:geometry` 可以在没有浏览器的环境检查航线净空。
 
