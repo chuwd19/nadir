@@ -1,0 +1,44 @@
+# Local installs and generated bundles
+node_modules/
+dist/
+.vite/
+.vite-temp/
+NADIR.html
+*.tsbuildinfo
+
+# Test output and local diagnostics
+checks/*.jpg
+checks/*.png
+test-results/
+playwright-report/
+coverage/
+*.log
+*.tmp
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Screeners and production media
+/film/
+/screenshot/
+/NADIR-Cinema*.html
+*.mp4
+*.webm
+*.mov
+*.h264
+*.flac
+*.wav
+*.f32
+*.zip

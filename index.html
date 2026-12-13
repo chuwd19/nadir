@@ -1,0 +1,134 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061017" />
+    <meta
+      name="description"
+      content="Drift between the spires of Meridian and the canals of Bellwater on a live aerial tour, or chart a course through this vertical city on foot, by rocket pack and by flying car."
+    />
+    <title>NADIR · 垂城</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+  </head>
+  <body class="walking">
+    <canvas
+      id="city"
+      aria-label="Explore Nadir on foot with WASD. Click once for mouse look. Esc pauses and opens settings. G locates a car. J launches the rocket pack. C switches to Auto City View. H toggles controls."
+    ></canvas>
+    <div id="interface">
+      <header>
+        <div class="identity" aria-label="Nadir">
+          <img src="/mark.svg" alt="" width="36" height="32" />NADIR
+        </div>
+        <nav class="modes" aria-label="Camera mode">
+          <button id="foot" aria-pressed="true" title="Explore on foot (C)">
+            <svg viewBox="0 0 24 24">
+              <circle cx="14" cy="4" r="1.5" />
+              <path d="m6 14 1-4 5-3 3 5 4 1M13 8l-2 7 4 2 1 5M11 14l-2 5-4 3" /></svg
+            >Walk
+          </button>
+          <button id="film" aria-pressed="false" title="Cinematic flight (C)">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="6" width="13" height="12" rx="2" />
+              <path d="m15 10 7-4v12l-7-4z" /></svg
+            >Flight
+          </button>
+        </nav>
+        <div class="tools">
+          <button id="audio" title="Toggle sound (M)" aria-pressed="false">
+            <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span id="audio-label">Sound off</span>
+          </button>
+          <span class="separator"></span>
+          <button id="screen" title="Fullscreen (F)" aria-label="Enter fullscreen">
+            <svg class="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></svg>
+            <svg class="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3" /></svg>
+          </button>
+        </div>
+      </header>
+      <div id="streetUI">
+        <div id="aim"></div>
+        <div id="guide">
+          <button data-air="KeyG" title="Cycle destination (G)">
+            <kbd>G</kbd><i id="needle"></i><span id="bearing"></span>
+          </button>
+          <div id="charge"><i id="reserve"></i></div>
+          <span id="velocity"></span>
+        </div>
+        <div id="port-marker" hidden><i></i></div>
+        <div id="flypad">
+          <button data-air="KeyJ" title="Launch or land rocket pack">Jet</button>
+          <button data-air="KeyG" class="foot-only" title="Find nearest car">Car</button>
+          <button data-air="KeyV">View</button>
+          <button data-air="ShiftLeft">Boost</button>
+          <button data-air="Space">↑</button>
+          <button data-air="KeyX">↓</button>
+        </div>
+        <div id="streetInfo">
+          <div>
+            <div class="index"><b></b><span id="level">Deck 01</span></div>
+            <div id="location">Lantern Walk</div>
+          </div>
+          <div id="hints">
+            <span><kbd>G</kbd> Find car</span><span><kbd>J</kbd> Jetpack</span>
+            <span><kbd>WASD</kbd> Move</span><span><kbd>Shift</kbd> Run</span
+            ><span id="mouse"
+              ><svg viewBox="0 0 24 24">
+                <rect x="5" y="2" width="14" height="20" rx="7" />
+                <path d="M12 6v4" />
+              </svg>
+              Click to look</span
+            ><span id="focus-key"><kbd>Space</kbd> Focus</span><span id="unlock"><kbd>Esc</kbd> Pause</span>
+          </div>
+          <div id="pilot-hints">
+            <span><kbd>Space</kbd> Rise</span><span><kbd>X</kbd> Dive</span>
+            <span><kbd>Shift</kbd> Boost</span><span><kbd>V</kbd> View</span>
+            <span class="pack-only"><kbd>J</kbd> Land</span>
+            <span class="car-only"><kbd>P</kbd> Dock</span>
+          </div>
+        </div>
+        <div id="interact">
+          <div id="whisper" hidden></div>
+          <button id="use" hidden><kbd>E</kbd><span id="action"></span></button>
+          <button id="down" hidden><kbd>Q</kbd><span id="other"></span></button>
+        </div>
+        <div id="stick"><i></i></div>
+      </div>
+      <footer>
+        <div class="chapter">
+          <div class="index"><b></b>Sector <span id="sector">01</span></div>
+          <div id="title">The Aperture</div>
+        </div>
+        <div id="scrubber">
+          <div id="timeline"></div>
+          <div id="preview"></div>
+          <input type="range" id="seek" aria-label="Flight time" min="0" max="235.99" step=".01" value="0" />
+        </div>
+        <div class="transport">
+          <button id="previous" aria-label="Previous sector" title="Previous sector (←)">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" stroke="none" d="M5 5h2.2v14H5zM19 5.4v13.2L9 12z" />
+            </svg>
+          </button>
+          <button id="play" aria-label="Pause" title="Pause (Space)">
+            <svg class="pause" viewBox="0 0 24 24">
+              <path fill="currentColor" stroke="none" d="M6.4 5h3.9v14H6.4zm7.3 0h3.9v14h-3.9z" />
+            </svg>
+            <svg class="play" viewBox="0 0 24 24">
+              <path fill="currentColor" stroke="none" d="M7 4.2v15.6L19 12z" />
+            </svg>
+          </button>
+          <button id="next" aria-label="Next sector" title="Next sector (→)">
+            <svg viewBox="0 0 24 24">
+              <path fill="currentColor" stroke="none" d="M16.8 5H19v14h-2.2zM5 5.4v13.2L15 12z" />
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+    <div id="cut"></div>
+    <div id="veil"><img src="/mark.svg" alt="Nadir" width="56" height="48" /></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
