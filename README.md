@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Choose **Enter the City** for the street-level entrance, **City Atlas** to pick a starting point, or **Auto City View** to follow the camera through the city. The first click enables audio. The title screen switches between English and Simplified Chinese.
+Open the local URL printed by Vite. Choose **Enter the City** for the street-level entrance, **City Atlas** to pick a starting point, or **Auto City View** to follow the camera through the city. The first click enables audio. The game opens in Simplified Chinese. Choose **EN** on the title screen to switch to English. Your choice is saved in this browser.
 
 Add `#walk`, `#meridian` or `#bellwater` to the URL for a direct entrance. The game generates architecture, movement and sound in the browser. Preferences and parked cars are stored locally when browser storage is available.
 

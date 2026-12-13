@@ -18,6 +18,8 @@ try {
   page.on('console', (m) => {
     if (['error', 'warning'].includes(m.type())) errors.push(m.text().slice(0, 210))
   })
+  // This suite checks the English dialogue and interaction strings.
+  await page.addInitScript(() => localStorage.setItem('nadir.preferences.1', JSON.stringify({ lang: 'en' })))
   await page.goto(server.resolvedUrls.local[0] + '#walk')
   await page.waitForSelector('body.ready', { timeout: 12000 })
   const checks = await page.evaluate(() => {

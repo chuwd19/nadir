@@ -32,9 +32,11 @@ try {
   await page.goto(site)
   await page.waitForSelector('body.ready.at-home')
   await page.waitForSelector('#enter')
-  assert.equal(await page.title(), 'NADIR · City of Two Skies')
-  await page.click('#language')
   assert.equal(await page.title(), '垂城 · 双重天际')
+  assert.equal(await page.textContent('#enter strong'), '进入垂城')
+  await page.click('#language')
+  assert.equal(await page.title(), 'NADIR · City of Two Skies')
+  assert.equal(await page.textContent('#enter strong'), 'Enter the City')
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all(Array.from(document.images, (image) => image.decode()))

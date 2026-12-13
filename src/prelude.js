@@ -24,7 +24,7 @@ export const icon = (n) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d=
 export const txt = (en, zh) => '<span data-en="' + en + '" data-zh="' + zh + '">' + en + '</span>'
 const id = (x) => document.getElementById(x)
 export const defaults = {
-  lang: 'en',
+  lang: 'zh',
   bgm: true,
   music: 67,
   effects: 80,
@@ -44,6 +44,7 @@ export function preferences() {
     const old = JSON.parse(localStorage.getItem(key) || '{}')
     for (const k of Object.keys(defaults)) if (typeof old[k] === typeof defaults[k]) prefs[k] = old[k]
   } catch {}
+  if (!['zh', 'en'].includes(prefs.lang)) prefs.lang = defaults.lang
   language(prefs.lang)
   return prefs
 }

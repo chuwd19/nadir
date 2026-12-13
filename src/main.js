@@ -38,7 +38,7 @@ const canvas = document.querySelector('#city')
 const context = canvas.getContext('webgl2', { powerPreference: 'high-performance' })
 if (!context) {
   document.querySelector('#veil').textContent =
-    'Nadir needs WebGL 2. Enable hardware acceleration and reload.'
+    '垂城需要 WebGL 2，请开启浏览器硬件加速并刷新页面。 / Nadir requires WebGL 2. Enable hardware acceleration and reload.'
   throw new Error('WebGL 2 unavailable')
 }
 const renderer = new T.WebGLRenderer({ canvas, context })
